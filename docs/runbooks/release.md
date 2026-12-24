@@ -33,10 +33,15 @@ Where each version lives and how it is read on the live site:
 3. **No Dependabot alert is open,** and `npm audit` finds nothing in
    `server/`, `client/` and `scripts/fix-issue/`. A finding moves its
    own package alone.
-4. **A fix made for this release is live and checked** by its issue's
+4. **A restore drill has passed within the last 30 days,** by its
+   monthly schedule or by hand, from Actions, Restore drill, Run
+   workflow. Its summary names the backup it restored, the migrations
+   in it and the seconds the restore took, which is the real recovery
+   time ([restore.md, What runs by itself](restore.md#what-runs-by-itself)).
+5. **A fix made for this release is live and checked** by its issue's
    own steps at least two hours before the tag. One that cannot be
    waits for the next release.
-5. **The go/no-go,** below.
+6. **The go/no-go,** below.
 
 ## The go/no-go
 
@@ -122,19 +127,29 @@ run by its figures.
    ([conventions.md, Production readiness](../conventions.md#production-readiness)).
 2. `npm run perf:plans` at large, on a volume database kept for it
    ([The plan check](../../server/perf/README.md#the-plan-check)).
-3. The walkthrough of the manual checks' Regressions list
-   ([manual-checks.md](../manual-checks.md#regressions)).
+3. The walkthrough by hand, from
+   [manual-checks.md](../manual-checks.md): its
+   [Regressions](../manual-checks.md#regressions) list, the
+   [recall drill](../manual-checks.md#9-recall-drill-timed), timed, and
+   the [real week](../manual-checks.md#11-real-week-by-hand-end-of-milestone).
 4. **The candidate has sat in use:** the error tracker shows no new
    report since its commit went live, and the uptime monitor no time
    down outside a deploy
    ([services.md, In production](services.md#in-production)).
-5. **The release's pull request,** as
+5. **What the migrations took away since the last release** is read,
+   for [the way back](#the-way-back) and the notes' Upgrade lines:
+
+   ```bash
+   git diff v0.8.0 v0.9.0-rc.1 -- server/src/database/migrations | grep -i -E '^\+.*(DROP (COLUMN|TABLE)|RENAME (COLUMN|TO))'
+   ```
+
+6. **The release's pull request,** as
    [engineering.md's "At each release"](../engineering.md#process) has
    it: both packages' versions, the README's status and its lists, and
    the notes' file in `docs/releases/`. Its versions change
    `server/package.json` and `client/package.json`, so
    `scripts/verify.sh` runs in full before its push.
-6. **After its merge,** `main`'s CI and its Deploy are green, and the
+7. **After its merge,** `main`'s CI and its Deploy are green, and the
    live site's health route gives the new version. Then the difference
    from the candidate is read, and it holds Markdown, the notes, the
    two packages' versions and their lock files, and nothing else:
@@ -153,15 +168,27 @@ gh release create v0.9.0 --verify-tag --title v0.9.0 --notes-file <the notes' fi
 
 The notes are release notes only: what changed for the people who use
 it, the known issues in three groups (using it, administering it,
-developing it), and one line on what 1.0 still needs
+developing it), the Upgrade lines (the migrations, what they took away
+and the settings that are new), and one line on what 1.0 still needs
 ([Before real customers' data](render.md#before-real-customers-data)).
 
 ## The way back
 
-A release that misbehaves is rolled back on the host, code only
-([render.md, A rollback](render.md#a-rollback)). That is safe because a
-migration leaves working everything the release before reads
+A release that misbehaves is taken back on the host to **a recent
+deploy**, code only ([render.md, A rollback](render.md#a-rollback)).
+That is safe because a migration leaves working everything the deploy
+before it reads
 ([conventions.md](../conventions.md#migrations-against-the-running-release-adr-081)).
+
+**It is never taken back a whole release.** Over many deploys what was
+kept for the older code is taken away, so the last release's code may
+not run on today's database: v0.7.0 reads a column that a migration
+dropped on the way to v0.8.0. What went is read before the tag
+([Before the release's tag](#before-the-releases-tag), step 5) and
+said in the notes. Going back a whole release would mean restoring a
+backup taken before it ([restore.md](restore.md)), which loses
+everything entered since, so a bad release is mended forward.
+
 The tag stays; the fix is the next patch.
 
 ## A patch release
@@ -178,6 +205,21 @@ the repository's settings: its secrets, its ruleset for tags and its
 private vulnerability reporting are set again on the fork, and GitHub
 leaves a fork's scheduled workflows off until someone turns them on.
 How a fault is reported privately is in `SECURITY.md`.
+
+The two settings, each made and then read back, from the copy's own
+folder:
+
+```bash
+gh api -X PUT repos/{owner}/{repo}/private-vulnerability-reporting
+gh api repos/{owner}/{repo}/private-vulnerability-reporting --jq .enabled
+gh api -X POST repos/{owner}/{repo}/rulesets -f name='Release tags' -f target=tag -f enforcement=active -f 'conditions[ref_name][include][]=refs/tags/v*' -f 'conditions[ref_name][exclude][]' -f 'rules[][type]=deletion' -f 'rules[][type]=update' -f 'rules[][type]=non_fast_forward'
+gh api repos/{owner}/{repo}/rulesets --jq '.[] | "\(.name): \(.target) \(.enforcement)"'
+```
+
+Nor does a copy take anything of the host: the header rules, the
+environment's values and the health check belong to the host's own
+account, and a copy run elsewhere sets them from
+[render.md](render.md).
 
 ## v0.8.0, as it went
 
@@ -199,11 +241,25 @@ Times are Vancouver's.
   once and stopped the same way at 11:48 pm, so the median judged
   nothing. No round was cut off by its time limit.
 - **24 December, a run in `budgets` mode on the same tag,**
-  51614160898. The stress pass was left out of this release's check by
-  name, with #967 as its reason, and #967 became the first fix of
-  v0.8.1.
+  51614160898, measured from 9:08 am to about noon. The stress pass
+  was left out of this release's check by name, with #967 as its
+  reason, and #967 became the first fix of v0.8.1.
+- **Judged the same day:** every round whole, no request failed,
+  concurrency and the plan check passed. Fifteen reads were over their
+  budget, each one of #953's 18 and each lower than on 22 December;
+  the controls read 38, 94 and 40 ms against 42, 94 and 47. Every
+  condition above was met, and none needed the tenth of a budget. The
+  reads go out as known issues, their waiver ending on 9 January 2027.
+- **The same day, `/production-readiness` on the whole application:**
+  no blocker. It found this page wrong: The way back said a release
+  could be taken back a whole release, and v0.7.0 reads a column that
+  migration 0073 dropped. It found too that December's scheduled
+  restore drill had not run, so one was started by hand.
+- **Also that day:** private vulnerability reporting turned on, and
+  the ruleset for tags named `v*` made, each read back by its command.
 - **What this page gained from it:** the full run by hand the day
-  before, the tenth of a budget, and the rule for a run whose own
-  script fails.
+  before, the restore drill before a candidate, the tenth of a budget,
+  the rule for a run whose own script fails, the list of what
+  migrations took away, and a way back that stops at a recent deploy.
 
 The rest of this section is written when the release's tag is on.

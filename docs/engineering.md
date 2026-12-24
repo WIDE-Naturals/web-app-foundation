@@ -783,11 +783,19 @@ twice, then a second review and a last prompt:
 - **At each release,** before tagging it, set both packages' version to
   it: `npm version <x.y.z> --no-git-tag-version` in `server/` and in
   `client/`; change the README's status (the version and its date) and
-  its roadmap (the "Since" list restarted from the new version); and run
+  its roadmap (the "Since" list moved under the released items, and
+  restarted from the new version); and run
   `/doctor prompt-audit`
   ([The review step](#the-review-step)). Release notes are
   release notes only: they say nothing of manual checks or the
-  walkthrough.
+  walkthrough. Every step in its order, with the go/no-go, the
+  candidate's Performance run and the tags, is in
+  [the release's runbook](runbooks/release.md).
+- **A feature's branch adds its line to the README's "Since" list,** in
+  its docs commit, its ADR beside it. The list is then current on
+  `main` at every merge, and a release only moves it. Written at the
+  tag alone, it fell nine ADRs behind in six weeks, ADR-093 to
+  ADR-101.
 - A type change on the client means fixing the test fixtures that build that
   type, in the same commit. Vitest does not type-check; `tsc` and CI do.
 - A commit that changes what a person sees, or a rule they work under,

@@ -85,6 +85,7 @@ project's front page, its sections of more than one kind.
 | Which tool do I run, and when? | [README, Which tool, when](../README.md#which-tool-when) |
 | What do I check by hand before a release? | [manual-checks.md](manual-checks.md) |
 | How do I deploy, rebuild the services, or replace the database? | [runbooks/render.md](runbooks/render.md) |
+| How is a release cut, and what blocks one? | [runbooks/release.md](runbooks/release.md) |
 | How do I take a backup, or restore one? | [runbooks/restore.md](runbooks/restore.md) |
 | How do I fill a demo organization? | [runbooks/demo.md](runbooks/demo.md), run by `scripts/demo-load.mjs` ([ADR-100](adr/0100-a-demo-organization.md)) |
 
@@ -139,6 +140,7 @@ project's front page, its sections of more than one kind.
     - [invoices.md](rules/invoices.md): the first.
   - [runbooks/](runbooks/) (a folder): running production.
     - [render.md](runbooks/render.md): the host, deploys, the database.
+    - [release.md](runbooks/release.md): cutting a release.
     - [demo.md](runbooks/demo.md): filling a demo organization.
     - [restore.md](runbooks/restore.md): backups and restores.
     - [services.md](runbooks/services.md): every outside service.

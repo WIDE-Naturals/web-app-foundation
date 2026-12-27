@@ -1,4 +1,4 @@
-# web-app-foundation — handoff, 21 December 2026
+# web-app-foundation — handoff, 24 December 2026
 
 Paste this into a new chat of the claude.ai project where features are
 planned ([engineering.md, How code is delivered](engineering.md#how-code-is-delivered)).
@@ -14,7 +14,7 @@ as-built amendments, [the working agreements](engineering.md),
 
 ## Where things stand
 
-On 23 December 2026:
+On 24 December 2026:
 
 - **The maintainer leaves the company at the end of December 2026,**
   and December's plan, decided on 1 December and confirmed on 2
@@ -31,12 +31,65 @@ On 23 December 2026:
   copy of the plan is a working copy. What is the company's own, its
   data, its accounts and its people, is kept privately and is not in
   this repository.
+- **The release, v0.8.0** (CS17a, 22 December), cut by
+  [the release's runbook](runbooks/release.md), which was written
+  while it went and tells it at its end. On 23 December the go/no-go
+  marked each of the 28 open `fix-now` issues and [#953]'s reads: none
+  blocked the candidate; [#949] alone held the release back until a
+  run showed no round cut off, and none was in either of the
+  candidate's runs, so it closes with their minutes posted; and the
+  rest are known issues, named in the release notes with what to do
+  meanwhile. The candidate's tag,
+  `v0.8.0-rc.1`, went on `main` at 1de612ef that afternoon, annotated
+  and not signed. Its full Performance run (51459017185) stopped twice
+  in its first round, in the stress pass's own set-up ([#967], a fault
+  of the measuring script and not of the application), so the budgets
+  were judged on 24 December by a run in `budgets` mode on the same
+  tag (51614160898): three rounds whole, no request failed,
+  concurrency and the plan check passed, and 15 reads over their
+  budget, each one of [#953]'s 18 and each lower than on 22 December.
+  The conditions set before the run were met, so those reads go out as
+  known, their waiver ending on 9 January 2027 (Dates). The same day
+  `/production-readiness` on the whole application found no blocker
+  for the tag; its report is in the ignored `review/`. It found that
+  v0.7.0's code cannot run on today's database, migration 0073 having
+  dropped a column it reads, so the runbook's way back now stops at a
+  recent deploy; and that December's scheduled restore drill had not
+  run, so one was started by hand. Also that day: `SECURITY.md`, with
+  GitHub's private vulnerability reporting turned on; a ruleset that
+  keeps every tag named `v*` from being moved or deleted; and the
+  first email to the staff, sent. **Left, in the runbook's order:**
+  what remains of "Before the release's tag"; the versions, the
+  README and the notes in the release's own commit; the tag `v0.8.0`
+  with its GitHub Release; and the company's fork (The handover).
+  **Next:** the fixes of v0.8.1 (After the handover).
+- **The triage of 23 December, the full one before the tag** (DT1a):
+  278 open issues read against `main` at 8946c11b, and applied that
+  afternoon: 32 issues edited, 60 comments, none closed, and four
+  filed: [#963] (`fix-now`), On consignment's Export ignoring the
+  list's sort; [#964] (`later`), consignment in; [#965] (`later`), the
+  first download's size, 1,285 kB; and [#966] (`fix-now`), the demo
+  and volume seeds able to write to a live database, their guard
+  reading `NODE_ENV` and not the database. A milestone, After the
+  handover, holds 18 issues of that list (Still to do, in code). Open
+  after it: 281, with `fix-now` 28, `when-touched` 159 and `later` 94;
+  the three label checks printed nothing. It found route-level code
+  splitting already built (After the handover, 6).
+- **A removed item image that came back** ([#948], filed on 21
+  December with [#946], [#947] and [#949]): fixed by a run on the API
+  credit as [#961], squashed on 23 December at 12:55 pm and live that
+  afternoon, with manual check MC-R136, walked and passed before the
+  candidate's tag. Firefox before 133 may still drop a removal at a
+  reload, which the items' rules file says. The lasting fix, the
+  removal sent at once and Undo asked of the server, is [#962]
+  (`later`).
 - **The count sheet, December's branch 5,** with
   [ADR-101 and its as-built](adr/0101-the-count-sheet.md): planned on
   20 and 21 December and built from the 21st to the 23rd on
   `adr-101-count-sheet`, from `main` at a664002f, pull request
   [#956], 42 commits and its as-built, its design on the canvas rows
-  "Count sheets v1" and "Count sheets v2". A sheet lists one place's
+  "Count sheets v1" to "Count sheets v3", the third the screens and
+  the words after the reviews. A sheet lists one place's
   stock, in a third tab of Inventory, so the rail gains no link. It
   is counted blind, one line at a time, on a desktop or a phone, and
   an empty line is never zero. Finish counting closes the counts;
@@ -67,11 +120,17 @@ On 23 December 2026:
   Inventory's three tabs are a known cut on a narrow phone. Beside
   it, on the API credit, both merged on 22 December: [#950], the
   Performance run's time for a job at small, and [#951], the gallery
-  sending one image at a time, [#917]'s first part. **Left:** the
-  issues for what the reviews left, two people counting one sheet at
-  once first; a read of its French by someone fluent; and manual
-  checks MC-4818 to MC-4823 walked by hand. **Next:** its merge by
-  noon on 23 December, then the release at the freeze.
+  sending one image at a time, [#917]'s first part. Merged on 23
+  December at about 10 am as a merge commit (8946c11b), inside the
+  plan's noon, and live the same morning (Deploy 51398813796); the
+  merge closed Dependabot's alert 24, `hono` in the fix runner's lock
+  file. Filed that day for what the reviews left: [#957] (`fix-now`),
+  a count typed again as the page shows it never sent; [#958]
+  (`later`), two people counting one sheet at once; [#959], the rest,
+  its French strings among them; and [#960] (`later`), nothing saying
+  a sheet is left open or a place is due a count. **Left:** a read of
+  its French by someone fluent, and manual checks MC-4818 to MC-4823
+  walked by hand.
 - **The lent records' lists, each figure in one read** ([#920]), with
   [ADR-099's amendment and its as-built](adr/0099-goods-with-another-party.md):
   planned on 20 December and built that day and the next on
@@ -94,15 +153,18 @@ On 23 December 2026:
   files arriving 5 or 10 seconds late. The Linux browsers' part then
   passed alone, and so did every browser on CI (50875785940).
   Merged on 21 December as a merge commit (8387acc) and live the same
-  afternoon. **Next:** the count sheet, above, and [#917]'s fix runs.
-- **Dependabot's three of 21 December,** open and green, left until
-  [#942] is merged, so that `main` stays still while its checks run:
-  [#937], nodemailer 10.6.7 in `server/`, which that branch already
-  takes; [#935] and [#936], prettier 3.10.3, which it takes too, and
-  vite 8.4.3, in the client and in `server/`. After the merge the
-  first has nothing left to do and the other two are made again by
-  Dependabot. They are merged one at a time, the client's with a look
-  at the live site, since vite builds what the site serves.
+  afternoon.
+- **Dependabot's three of 21 December,** merged that day, each
+  squashed. The three it had open were left until [#942] merged, so
+  that `main` stayed still while its checks ran; Dependabot then made
+  them again from the merge: [#944], `@aws-sdk/client-s3` 3.1190.0 in
+  `server/`; [#943], typescript-eslint 8.76.0 and vite 8.4.3 in
+  `server/`; and [#945], the same two and `@types/react` 19.3.4 in the
+  client. The first two were live at 3:56 pm, two images then added on
+  the live site through the new storage client, which no test runs;
+  the client's at 8:18 pm, with a sign-in after it. `main`'s CI failed
+  first on a flaky browser test, its report kept and filed as [#946]
+  (`fix-now`), and passed when its job ran again.
 - **Filed on 20 and 21 December, beside that branch:** [#938]
   (`fix-now`), Resend confirmation saying Sent when no email left;
   [#939] (`later`), what else to do about mail that cannot arrive; and
@@ -125,9 +187,11 @@ On 23 December 2026:
   CI on 19 December, an item's Edit on a variant opened no dialog and
   the test passed on its retry; the failed job was run again and
   passed before the merge. The failed try shows the button still
-  holding the focus, so its click's handler never ran. Its fix is a
-  run on the API credit, after [#917]'s two, which reads the failed
-  try's video first.
+  holding the focus, so its click's handler never ran. It was seen
+  a second time on 23 December, in the run of every browser on
+  [#961], and passed again when its job ran again. Its fix is one of
+  v0.8.1's (After the handover), a run on the API credit which reads
+  the failed try's video first.
 - **The decision of 19 December** (D19-1a, D19-2b): none of the
   plan's rows 6 to 10 is built in December, [#553] left out since its
   second deploy cannot land by 23 December; the count sheet takes the
@@ -258,7 +322,11 @@ On 23 December 2026:
   ([#917], `fix-now`): two item images sent at once took the API
   down for about a minute, on the free instance. One at a time works.
   Its fix is two small pull requests, the gallery first, then the
-  server.
+  server. The first merged on 22 December as [#951]: the page sends
+  one image at a time and tries again while the API is away
+  (MC-R135). The second, a limit on the server, is one of v0.8.1's
+  (After the handover); until it is in, two people adding large images
+  at the same moment can still take the API down.
 - **The fix runs of 14 and 15 December,** on the API credit, one at a
   time and each squashed: [#901] ([#730]), core importing no module;
   [#902] ([#887]) and [#903] ([#893]), two flaky tests; [#905] ([#900]),
@@ -1462,9 +1530,13 @@ On 23 December 2026:
   glossary findings go in only where no later round changed a message,
   and its natural-wording suggestions, the guides' 436 among them, are
   overtaken; the 10 November rule holds for every round.
-- **31 January 2027:** Home's known miss ([#276]) ends, moved from 30
-  November for its redesign: ADR-091 ([#335]) must bring Home within its
-  budget, with the same headroom, and remove it.
+- **31 January 2027, no longer a date:** it was the end of Home's
+  known miss ([#276]), moved from 30 November for its redesign
+  (ADR-091, [#335]). The code declares no known miss today
+  ([`server/perf/README.md`, "Known misses"](../server/perf/README.md#known-misses)),
+  so the date named nothing, and both of Home's reads were inside
+  their budget in the release candidate's judged run of 24 December
+  ([#953], its comment of that day).
 - **Cloud sessions:** what they taught is in the working agreements,
   "Cloud sessions" under
   [How code is delivered](engineering.md#how-code-is-delivered). On 2
@@ -1566,76 +1638,127 @@ On 23 December 2026:
   for after the handover. Done: its reviews ran that evening and
   night, and pull request [#956] opened early on the 23rd, every
   check passing on its first push.
-- **About 23 December:** the release at the freeze. Its number is
-  still to choose (CS17, asked on 15 December): a, recommended, 0.8.0,
-  many features and no real customer's data yet; b, 1.0.0, which the
-  guide's "How far it scales" would have to back. A release runbook is
-  written while it is cut, each step done once, so the company
-  receives a list that has worked (CS18a): one numbered list that
-  links each step to its home and copies nothing. Its steps are in
-  four places today: the README's "Before a release tag",
-  [engineering.md, "At each release"](engineering.md#process), the
-  fluent reading of the two languages (MC-1405) and
-  [`server/perf/README.md`](../server/perf/README.md), where a tag
-  `v*-rc.*` runs the full Performance pass. So the release candidate's
-  tag comes first, then the release's, annotated, with a GitHub
-  Release made from its notes in `docs/releases/`. The runbook also
-  says the way back,
-  [Render's rollback](runbooks/render.md#a-rollback), of the code
-  alone, since a migration stays safe for the release before
-  (ADR-081); a patch release for a fix, and which steps it keeps; the
-  version's rule, minor for features, patch for fixes, 1.0 once a
-  first customer's data is on it; and who does each step, the
-  maintainer now and the company's named person after.
+- **23 and 24 December, the release:** v0.8.0 (CS17a, chosen on 22
+  December: many features and no real customer's data yet, and 1.0.0
+  once a first customer's data is on it). The candidate's tag,
+  `v0.8.0-rc.1`, went on first, on 23 December, and its Performance
+  run was judged on the 24th (Where things stand).
+  [The release's runbook](runbooks/release.md) was written while the
+  release was cut, each step done once, so the company receives a
+  list that has worked (CS18a): one numbered list that links each
+  step to its home and copies nothing, with the go/no-go and its bar,
+  how a candidate's run is read, the tags, a patch release, and what a
+  copy made from a release does not take. Its way back is
+  [Render's rollback](runbooks/render.md#a-rollback) to a recent
+  deploy, of the code alone, and never to the release before: a
+  migration stays safe for the deploy before it (ADR-081), and over a
+  whole release what the older code read is taken away, as migration
+  0073 did for v0.7.0. The release's tag follows its own pull
+  request, annotated, with a GitHub Release made from its notes in
+  `docs/releases/`.
 - **24 December:** the freeze. After it only the docs, the handover
-  guide and the database change. In its week and before the release's
-  tag, the full `/triage` over every open issue (DT1a, 17 December),
-  which is also the triage after [#918]'s merge. A pull request of
-  Dependabot's waits for after the freeze, a security fix excepted:
-  from 28 December it may offer Playwright 1.66.1.
-- **The last days of December:** a new free database, so the
-  application runs a month after the maintainer has left; the handover
-  guide; and the company's own copy of the repository, a fork at a
-  tagged release, in an account the company can sign in to. Decided on
-  8 December: the database is moved by a restore, about 28 December,
-  as [the restore runbook's "The host is gone"](runbooks/restore.md#the-host-is-gone)
+  guide, the database and the two version lines of the release's own
+  pull request change. The full `/triage` over every open issue
+  (DT1a, 17 December) was applied on 23 December, before the
+  candidate's tag (Where things stand). A pull request of Dependabot's
+  waits for after the freeze, a security fix excepted: from 28
+  December it may offer Playwright 1.66.1.
+- **About 28 December, the move to December's last database:** a new
+  free database, so the application runs a month after the maintainer
+  has left. Decided on 8 December and again on 24 December (MV1b): by
+  a restore, so every account and record is kept, as
+  [the restore runbook's "The host is gone"](runbooks/restore.md#the-host-is-gone)
   has it: the API stopped, a backup by hand, the restore, row counts
   compared, `DATABASE_URL` and `BACKUP_DATABASE_URL` changed, a
-  sign-in read, timed from the stop to the sign-in. The old database
-  is kept to 3 January as the way back, and the backup key is handed
-  to a named person, who decrypts one backup with their own copy. The
-  new database is made on Postgres 18, the major nine places name: the
-  compose file, five service images in four workflows, two installs
-  and the floor in `scripts/lib-backup.sh`. A newer major there makes
-  the nightly `pg_dump` 18 refuse it, and moving the major is a pull
-  request of its own that changes all nine at once (found on 15
-  December). As the move's last step `REGISTRATION` goes back to
-  `invitation` (The handover, "The staff's way in"). The rest of the
-  week is under The handover.
+  sign-in read, timed from the stop to the sign-in. **The old database
+  is no way back** (corrected on 22 December): a Render workspace
+  holds one free database, so the old one is deleted before the new
+  one is made
+  ([`render.md`, "Replacing the database"](runbooks/render.md#replacing-the-database)).
+  The backup is the way back: that very backup is opened and restored
+  on the Mac first, and only then is the old database deleted; and
+  the restore goes into the new database before the first deploy
+  against it, since a deploy on an empty one runs the migrations and
+  the seed. **No seed is run in a terminal that names the live
+  database** until [#966] is fixed. The new database is made on
+  Postgres 18, the major nine places name: the compose file, five
+  service images in four workflows, two installs and the floor in
+  `scripts/lib-backup.sh`. A newer major there makes the nightly
+  `pg_dump` 18 refuse it, and moving the major is a pull request of
+  its own that changes all nine at once (found on 15 December). The
+  empty replacement of 4 December kept the application down for 10
+  minutes; with a restore, up to about 30. Then a backup and a restore
+  drill on the new database, and the backup key handed to a named
+  person, who decrypts one backup with their own copy.
+- **By 30 December:** the demo's shared logins and a second Owner of
+  Panivo Demo, made at a mailbox of the company's that stays, since
+  the logins of the first email sit at the maintainer's own, which
+  closes when he leaves (The handover, "The staff's way in").
+- **31 December:** `REGISTRATION` goes back to `invitation` (RG1a, 23
+  December; until then it was the move's last step). From 5:00 pm in
+  Vancouver, which is 1 January in UTC, one backup is taken by hand,
+  so January's monthly copy is kept for certain ([#869], its comment
+  of 23 December). The move is never that day. The rest of the week
+  is under The handover.
+- **9 January 2027:** the API credit's month ends, and the fixes of
+  v0.8.1 with it (After the handover). The waiver for [#953]'s reads
+  ends the same day: each is fixed by then, or carries a dated known
+  miss with its ceiling.
+- **About 27 January 2027:** the free database made about 28 December
+  stops answering, 30 days after the day it is made. As Render's own
+  pages had it on 24 December, its data is kept 14 more days, and an
+  upgrade to a paid plan in that time keeps everything, in place; the
+  web service is paid for apart
+  ([`render.md`, "Before real customers' data"](runbooks/render.md#before-real-customers-data)).
+  Until someone pays, the database is replaced monthly, about 45
+  minutes by the runbook.
 
 ## Still to do, by hand
 
-- **After [#956]'s merge,** to do: `main`'s CI and Deploy read to the
-  live site's check; on the live site, Numbering shows Count sheets
-  with CNT-000001 next, which shows migration 0123 filled it in; the
-  demo loader run once more there, which adds the demo's submitted
-  count sheet ([the demo's runbook](runbooks/demo.md)); several
-  images added to one item at once all land there (MC-R135, after
-  [#951]); manual checks MC-4818 to MC-4823 walked;
-  `npm run migrate:all` on the Mac; the kept volume database
-  `foundation_perf_large_kept` dropped; the branch pruned and its
-  folder kept whole in the ignored `tmp/from-956/`, for the next
-  brief's time guesses; the issues for what the reviews left, filed
-  from the planning chat; and Project knowledge re-synced. The
-  planning skill did not change, so nothing is uploaded.
-- **After [#942]'s merge,** to do: `main`'s CI and Deploy read; the
-  branch pruned and its folder kept whole in the ignored
-  `tmp/from-920/`, for the next brief's time guesses; [#937] seen
-  closed, then [#935] and [#936] merged one at a time, each Deploy
-  read before the next, with a sign-in on the live site after the
-  client's; the lock files' indirect refresh, due since 21 December, a
-  pull request of its own after them; and Project knowledge re-synced.
-  The planning skill did not change, so nothing is uploaded.
+- **For the release, v0.8.0,** done on 23 and 24 December:
+  Dependabot's alerts and `npm audit` in the three folders read,
+  nothing found; MC-R136 walked and passed on the live site; the
+  candidate's tag; its judged run downloaded and judged again on the
+  Mac; `/production-readiness` on the whole application; private
+  vulnerability reporting turned on and the ruleset for tags named
+  `v*` made, each read back by its command; and the first email sent.
+  Still to do, as
+  [the release's runbook](runbooks/release.md#before-the-releases-tag)
+  orders it: the restore drill started by hand on 24 December read to
+  its end; `npm run perf:plans` at large on the kept volume database
+  `foundation_perf_s31_large`, which is then dropped; the walkthrough
+  by hand; the error tracker and the uptime monitor read; the
+  release's pull request, its merge, and the live site's health route
+  read for 0.8.0; the tag and its GitHub Release; then, on the
+  company's fork, the same two settings, its secrets and its schedules
+  (The handover). Owed beside it: four stale Claude Code memories
+  removed by a prompt, the prompt audit's D1 to D4, with its D6 and D7
+  for the maintainer to say.
+- **After [#956]'s merge,** done on 23 December: `main`'s CI and
+  Deploy read to the live site's check; the demo loader run once more
+  on the live site, which added the demo's submitted count sheet
+  ([the demo's runbook](runbooks/demo.md)), and the sheet read there;
+  several images added to one item at once, all landing (MC-R135,
+  after [#951]); the issues for what the reviews left, filed from the
+  planning chat ([#957] to [#960]); and Project knowledge re-synced.
+  The planning skill did not change, so nothing is uploaded. Still to
+  do: on the live site, Numbering shows Count sheets with CNT-000001
+  next, which shows migration 0123 filled it in; manual checks MC-4818
+  to MC-4823 walked; `npm run migrate:all` on the Mac; the kept volume
+  database `foundation_perf_large_kept` dropped; and the branch pruned
+  and its folder kept whole in the ignored `tmp/from-956/`, for the
+  next brief's time guesses.
+- **After [#942]'s merge,** done on 21 December: `main`'s CI and
+  Deploy read, the site live at 8387acc0 at 2:54 pm; Dependabot's
+  three, made again after the merge, merged that afternoon and their
+  two Deploys read, with a sign-in on the live site after the client's
+  (Where things stand); the three label checks, which
+  printed nothing; and Project knowledge re-synced. The lock files'
+  indirect refresh, due since 21 December, waits for after the
+  handover (RF1b, Dates). The planning skill did not change, so
+  nothing is uploaded. Still to do: the branch pruned and its folder
+  kept whole in the ignored `tmp/from-920/`, for the next brief's time
+  guesses.
 - **After Dependabot's merges of 20 December,** done that day:
   `npm ci` in `server/`, `client/` and `scripts/fix-issue/` on the
   Mac; the live site and its API read on d4f1035; a sign-in there,
@@ -2110,8 +2233,8 @@ to three days; the days are a guess, corrected as branches finish.
 | 2a | New order's Customer or Supplier field, ADR-026 amended: merged, [#848] (Where things stand); then the lock files' refresh ([#850]) and the Chinese word for a Location ([#837]), merged, [#858] | [#818], [#822] | 6 and 7 December |
 | 2b | The shared pieces a phone meets, ADR-090 amended: merged, [#863] (Where things stand): a message's rule, a save's word, a dialog on a phone, rows on touch held by a touch check, and four-place quantities | [#543], [#564], [#170], [#160] | 8 December |
 | 3 | Goods with another party, ADR-099: lent, at a show, out for repair, and goods borrowed: merged, [#883] (Where things stand); then Take from's places in one read ([#882]): merged, [#885] | [#882] | 9 to 12 December |
-| 4 | Consignment out, ADR-099's second branch: goods at a retail store, the organization's own until sold: merged, [#918] (Where things stand); then the lent records' list at large ([#920]): built, [#942]; and the upload fault ([#917]) | [#872], [#881] | 15 to 17 December |
-| 5 | The count sheet, [ADR-101](adr/0101-the-count-sheet.md): a place's stock listed, counted blind line by line, reviewed and submitted once, every difference written in one go. Planned on 20 and 21 December and built by the 23rd, the six parts that could drop among it: [#956] (Where things stand) | none filed | 21 to 23 December |
+| 4 | Consignment out, ADR-099's second branch: goods at a retail store, the organization's own until sold: merged, [#918] (Where things stand); then the lent records' list at large ([#920]): merged, [#942]; and the upload fault ([#917]), its first part merged, [#951] | [#872], [#881] | 15 to 17 December |
+| 5 | The count sheet, [ADR-101](adr/0101-the-count-sheet.md): a place's stock listed, counted blind line by line, reviewed and submitted once, every difference written in one go. Planned on 20 and 21 December, built by the 23rd with the six parts that could drop, and merged that day: [#956] (Where things stand) | none filed | 21 to 23 December |
 | 6 | Products renamed to items in the code, two pull requests over two deploys. Not in December (19 December): its second deploy cannot land by the 23rd | [#553] | After the handover |
 | 7 | The later lint rules. Not in December (19 December) | [#724] | After the handover |
 | 8 | The menu, simpler: a few main entries at the top level and the rest one level down, drawn on the canvas first. Not in December (19 December) | [#921], [#513] | After the handover |
@@ -2158,7 +2281,11 @@ to three days; the days are a guess, corrected as branches finish.
   22 December, built on 20 and 21 December ([#942]); the count sheet's
   playback, in a chat of its own while that branch builds; and, on the
   API credit beside them, [#917]'s two fix runs, then [#933]'s, then
-  [#938]'s if it fits before the freeze. Route-level code splitting,
+  [#938]'s if it fits before the freeze. Of those runs, [#949]'s
+  ([#950]) and [#917]'s first ([#951]) merged on 22 December, and
+  [#948]'s ([#961]) on the 23rd; none started after it before the
+  release candidate's tag, and the rest are v0.8.1's (After the
+  handover). Route-level code splitting,
   chosen on 18 December as a branch of its own, left December on the
   19th (D19-2b): After the handover, below. By the plan's own rule the
   count sheet is the first to fall off if the days run short.
@@ -2178,8 +2305,8 @@ A choice not answered yet is written as one, with its options; each
 feature's own playback asks it again.
 
 - **[#917], the upload fault,** two fix runs on the API credit, the
-  gallery first, then the server, the first merged before the second
-  starts.
+  gallery first, merged on 22 December ([#951]), then the server, one
+  of v0.8.1's.
 - **Branch 5, the count sheet,** is built ([#956]) as decided in
   [ADR-101](adr/0101-the-count-sheet.md), which holds its requirements
   as confirmed, what may drop and what is deferred.
@@ -2279,14 +2406,33 @@ feature's own playback asks it again.
 In this order (A1a, 17 December) unless a trigger brings one forward.
 Each names its issue, or the place that holds it. The list is where
 to start, not a promise: whoever picks the work up orders it again by
-what the first people who use the application ask for. At the freeze
-week's triage its issues go into one milestone, After the handover,
-so the order is read on GitHub as well as here.
+what the first people who use the application ask for. Since the
+triage of 23 December 18 of its issues are in one milestone, After the
+handover, so the list is read on GitHub as well as here.
 
 Before any real customer's data, whatever the order: the list in
 [`render.md`, "Before real customers' data"](runbooks/render.md#before-real-customers-data)
 and
 [Open decisions, "A security review before real customers"](adr/open-decisions.md#a-security-review-before-real-customers).
+With them, from the release's go/no-go and its readiness review of 24
+December: the audit log showing costs and prices to whoever may read
+it ([#181]); the upload fault's second part ([#917]); and a browser
+content policy ([#142]), set in three steps so that no page can go
+blank, the first a header at the host that stops another site from
+framing the application.
+
+First, the fixes of v0.8.1, on the API credit before its month ends on
+9 January 2027, one at a time, each merged, live and checked by its
+issue's own steps before the next (G3a, 23 December: risk first, ties
+by size): [#967], the full Performance run's own set-up, since no full
+run can pass until it is fixed; [#952], which proves the path;
+[#966]; [#957]; [#917]'s second part; [#947]; [#963]; [#938]; [#933];
+and [#946]. A flaky test moves up only if it holds up a merge again.
+One tag for the batch, with no candidate
+([the release's runbook](runbooks/release.md#a-patch-release)). After
+them, [#142]'s first step (RV3a, 24 December). Beside them, on a quiet
+computer, [#953]'s next step: the plan check at four commits, reading
+the planning time alone.
 
 Then:
 
@@ -2298,22 +2444,25 @@ Then:
 3. **What consignment left:** one report over several records of a
    store ([#915]), Locations' With others rows ([#873]) and what its
    reviews left ([#919]). Consignment in, a supplier's goods held and
-   paid for when sold, has no issue yet: one for the freeze week's
-   triage.
+   paid for when sold, is [#964].
 4. **Reports,** once somebody asks a question twice: held by
    [Open decisions, "Reports"](adr/open-decisions.md#reports), not by
    an issue.
 5. **Barcodes and labels** ([#441]), with [#786], [#787] and [#800].
-6. **Route-level code splitting:** each page's code loaded when it is
-   first opened, so the build no longer warns of a chunk past 700 kB.
-   Brought forward by its trigger: a first load reported slow on a
-   phone or on the free instance, or the first real customer. Its
-   issue is filed at the freeze week's triage, with what its playback
-   starts from: the build's chunk report read before and after; one
-   lazy page behind the loading bar; the libraries in a chunk of their
-   own; and a chunk that fails to load after a deploy offering
-   ADR-081's reload, with a test.
+6. **The first download's size** ([#965]): 1,285 kB on 23 December,
+   up from 453. Route-level code splitting, which this row asked for
+   until the triage of 23 December, was found built: each page's code
+   is loaded when the page is first opened (`client/src/pages.ts`),
+   and a chunk that fails to load after a deploy gets ADR-081's
+   reload. What is left is what every visitor downloads first. Brought
+   forward by its trigger: a first load reported slow on a phone or on
+   the free instance, or the first real customer.
 7. **The order before December,** below, from [#310]'s dialogs on.
+   The known issues of v0.8.0 that are not v0.8.1's sit there: [#310]
+   with [#574]; Orders rebuilt, with [#608] and [#844]; the audit log,
+   [#133] and [#168], with [#166], [#181] and [#879]; [#263] with
+   [#198]; and the sweep, with [#161], [#169], [#178], [#695], [#643]
+   and [#782].
 
 ### The order before December
 
@@ -2515,12 +2664,12 @@ written as one, with its options.
 
 - **No demo in person** (17 December): the company had no time for
   H1a's 15 minutes, so neither it nor its hand-typed rehearsal
-  happened. The staff get an invitation to the demo organization and,
-  only if someone asks, a short screen recording of three tasks: a
-  purchase received, a sale shipped by its pick list, a lot found.
-  Until [#917] is fixed, an item's images are added one at a time. A
-  new password needs 15 characters or more (ADR-096), a sentence of
-  four words being enough.
+  happened. The staff reach the demo organization by shared logins
+  (below) and, only if someone asks, get a short screen recording of
+  three tasks: a purchase received, a sale shipped by its pick list, a
+  lot found. Since [#951] the page sends an item's images one at a
+  time by itself. A new password needs 15 characters or more
+  (ADR-096), a sentence of four words being enough.
 - **Made-up data, in one demo organization on the live site** (P1a,
   9 December; D2a and ADR-100, 17 December): an organization whose
   name holds Demo, filled by ADR-100's script through the
@@ -2532,18 +2681,24 @@ written as one, with its options.
   refuses where `NODE_ENV` is production, and must not be pointed at
   the live database from a laptop either, since it makes nine
   accounts with a password the repository prints.
-- **The demo's accounts** (ADR-100, R11): one for each person, at a
-  plus-address of one mailbox the company keeps, invited by email and
-  accepted from that mailbox, Admin to try the tasks, Viewer to look.
-  They are separate from anyone's real account, since one account
-  belongs to one organization (ADR-077). Made-up domains are never
-  used: resets could not reach them, and their bounces put at risk the
-  one account that sends every email. For now the mailbox is the
-  maintainer's own, by his word on 17 December, and an account's
-  address cannot be changed: before he leaves, each demo account is
-  removed and invited again at a plus-address of an inbox that stays,
-  and a second Owner is made there first, since only an Owner invites
-  an Owner and the last one cannot leave.
+- **The demo's logins** (ADR-100, R11; DA1a and DL1a, 23 December;
+  L1c and M1a, 24 December): the staff reach Panivo Demo by shared
+  logins given in the first email, sent on 24 December, one for each
+  company, on a role made for them, "Demo user": every everyday task,
+  and no inviting, removing or changing of members, no organization
+  settings, no full download and no audit log, since a shared login
+  cannot say who did what. The Owner's account is never shared. The
+  logins sit at plus-addresses of one mailbox, invited by email and
+  accepted from it. They are separate from anyone's real account,
+  since one account belongs to one organization (ADR-077). Made-up
+  domains are never used: resets could not reach them, and their
+  bounces put at risk the one account that sends every email. For now
+  the mailbox is the maintainer's own, which closes when he leaves,
+  and an account's address cannot be changed: by 30 December the
+  logins are made again at a mailbox of the company's that stays and
+  given in the second email, the first ones then removed, and a second
+  Owner is made there first, since only an Owner invites an Owner and
+  the last one cannot leave.
 - **Sign-up is open first** (14 December): the first person of an
   organization signs up, which starts it; confirms their email
   address, since inviting is refused until then (ADR-077); and invites
@@ -2551,12 +2706,14 @@ written as one, with its options.
   work. A second sign-up starts an empty organization of its own
   (ADR-078), so whoever joins one that exists asks its people.
   `REGISTRATION` is `open` on Render's web service, read on 14
-  December, and goes back to `invitation` as the last step of the move
-  to December's last database, about 28 December (S1). Closing it
-  keeps every account and organization, and the move is a restore, so
-  what was entered stays. While it is open only the rate limits guard
-  the form, so the organizations on the live site are read from the
-  laptop every few days: `npm run org:invite -- --list` lists
+  December and again on 24 December, and goes back to `invitation` on
+  31 December (RG1a, 23 December; S1 had it as the last step of the
+  move of about 28 December). Closing it keeps every account and
+  organization, and the move is a restore, so what was entered stays.
+  Until it closes, the upload fault ([#917]) is open to anyone who
+  signs up, accepted on made-up data. While it is open only the rate
+  limits guard the form, so the organizations on the live site are
+  read from the laptop every few days: `npm run org:invite -- --list` lists
   invitations alone, there is no operator's console, and only an
   organization's Owners can close it (ADR-070).
 - **After the maintainer leaves, no new organization is made** (H2a,
@@ -2599,7 +2756,11 @@ written as one, with its options.
   the tagged release; the maintainer's repository stays the original,
   and both can go on alone. The account needs a sign-in the company
   holds: an email address of its own, its password and its recovery
-  codes with a named person.
+  codes with a named person. The fork is made once the tag `v0.8.0` is
+  on, and takes none of the repository's settings: private
+  vulnerability reporting and the ruleset for tags named `v*` are set
+  again on it, each by one command
+  ([the release's runbook](runbooks/release.md#a-copy-made-from-a-release)).
 - **A fork gets no secrets and no schedules:** GitHub copies no secret
   to a fork and turns off its scheduled workflows, so the fork's
   Backup and Restore drill need the `BACKUP_*` secrets and Actions
@@ -2668,7 +2829,16 @@ For the short handover guide, written in the freeze week:
   once those rows no longer matter. The maintainer's ran migration
   0099 so;
 - there is no Reports page (Still to do, in code);
-- the release's runbook (Dates).
+- [the release's runbook](runbooks/release.md), and the fixes of
+  v0.8.1 in their order (After the handover);
+- a rollback goes to a recent deploy, never to the release before: a
+  bad release is mended forward
+  ([the runbook's way back](runbooks/release.md#the-way-back));
+- what 1.0 still needs: the host's list before real customers' data,
+  the security review, [#181], [#917] and [#142] (After the handover);
+- the free database's end, about 27 January 2027, the 14 days its
+  data is kept after it, and that a paid plan is an upgrade in place
+  (Dates).
 
 ### How far it scales, for the guide
 
@@ -2734,12 +2904,16 @@ Not repeated here; each list has one home:
 [#156]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/156
 [#159]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/159
 [#160]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/160
+[#161]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/161
 [#162]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/162
 [#165]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/165
+[#166]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/166
 [#168]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/168
+[#169]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/169
 [#170]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/170
 [#178]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/178
 [#179]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/179
+[#181]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/181
 [#183]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/183
 [#186]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/186
 [#197]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/197
@@ -3192,6 +3366,7 @@ Not repeated here; each list has one home:
 [#841]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/841
 [#842]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/842
 [#843]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/843
+[#844]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/844
 [#847]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/847
 [#848]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/848
 [#849]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/849
@@ -3217,6 +3392,7 @@ Not repeated here; each list has one home:
 [#875]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/875
 [#877]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/877
 [#878]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/878
+[#879]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/879
 [#880]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/880
 [#881]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/881
 [#882]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/882
@@ -3270,14 +3446,18 @@ Not repeated here; each list has one home:
 [#932]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/932
 [#933]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/933
 [#934]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/934
-[#935]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/935
-[#936]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/936
-[#937]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/937
 [#938]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/938
 [#939]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/939
 [#940]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/940
 [#941]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/941
 [#942]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/942
+[#943]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/943
+[#944]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/944
+[#945]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/945
+[#946]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/946
+[#947]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/947
+[#948]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/948
+[#949]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/949
 [#950]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/950
 [#951]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/951
 [#952]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/952
@@ -3285,3 +3465,14 @@ Not repeated here; each list has one home:
 [#954]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/954
 [#955]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/955
 [#956]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/956
+[#957]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/957
+[#958]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/958
+[#959]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/959
+[#960]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/960
+[#961]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/961
+[#962]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/962
+[#963]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/963
+[#964]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/964
+[#965]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/965
+[#966]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/966
+[#967]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/967

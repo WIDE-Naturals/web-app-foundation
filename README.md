@@ -10,13 +10,15 @@ knows nothing about stock or recipes and would carry unchanged into a CRM or a b
 app; everything under `server/src/modules` is the inventory domain and depends on core,
 never the other way round.
 
-> **Status: v0.7.0, released on 16 October 2026, in daily use by its author.** Auth,
+> **Status: v0.8.0, released on 27 December 2026, in daily use by its author.** Auth,
 > tenancy, permissions and auditing work end to end, and so does the whole cycle
 > for a maker of natural health products: buying, receiving, making under a
-> licence, selling, shipping, invoicing, returns and credit — with every lot
-> traceable in both directions and every movement valued. `main` has gone on
-> since: what it holds that no release does is under
-> [Since v0.7.0](#since-v070). See [Roadmap](#roadmap).
+> licence, selling, shipping, invoicing, returns from customers and to suppliers,
+> goods lent and on consignment, and counting a shelf — with every lot
+> traceable in both directions and every movement valued. What changed, and
+> its known issues, are in [its release notes](docs/releases/v0.8.0.txt). What
+> `main` holds that no release does is under
+> [Since v0.8.0](#since-v080). See [Roadmap](#roadmap).
 
 ---
 
@@ -396,12 +398,6 @@ each step is server-first then the screen that uses it (ADR-019):
   organization's policy; expired or not-yet-in-force overridable with a reason
   by whoever may, and the state recorded on the run and in the lot trace
   (ADR-050)
-
-### Since v0.7.0
-
-On `main`, in no release yet, each an ADR; the handoff has the pull requests.
-The README's status and this list change at every tag.
-
 - [x] **29. Each organization's time zone and document numbers** — days and
   times in its own zone, and numbering of its own for its documents (ADR-072,
   ADR-073)
@@ -423,6 +419,34 @@ The README's status and this list change at every tag.
   lists, and Customise Home to move and hide them (ADR-090, ADR-091)
 - [x] **36. Items** — everything the company keeps, by type and category, with
   its stock read from Inventory and several items changed at once (ADR-092)
+- [x] **37. Inventory and Movements** — one row for each code, where it stands
+  on the item's own page, and every change to stock in one list, with a stock
+  card for one item over a period (ADR-093)
+- [x] **38. Lots at receipt** — a lot has its code from the day it arrives, made
+  here when the supplier's is not known yet; tracking started for an item that
+  already has stock, and a lot found by a former code (ADR-094)
+- [x] **39. Counts kept ready** — the figures the lists filter and count by,
+  written with each save (ADR-095)
+- [x] **40. A new password** — fifteen characters or more, and never a leaked or
+  obvious one (ADR-096)
+- [x] **41. Expired lots and the pick list** — Ship takes from a whole site and
+  never from an expired lot, by a list printed for the shelf (ADR-097)
+- [x] **42. Returns to a supplier** — raised against what was received, shipped
+  back with a paper of their own, and the supplier's answer recorded (ADR-098)
+- [x] **43. Goods with another party** — lent, at a show, out for repair or at a
+  store on consignment, still the organization's own; borrowed goods recorded
+  outside stock (ADR-099)
+- [x] **44. A demo organization** — one script fills it through the
+  application's own API, and can be run again (ADR-100)
+- [x] **45. The count sheet** — a place's stock listed, counted without the
+  expected quantity in sight, reviewed and submitted once (ADR-101)
+
+### Since v0.8.0
+
+On `main`, in no release yet, each an ADR; the handoff has the pull requests.
+A feature's branch adds its line here, and a release moves the list up.
+
+Nothing yet.
 
 ### Next
 

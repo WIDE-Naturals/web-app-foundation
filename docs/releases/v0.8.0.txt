@@ -1,0 +1,190 @@
+v0.8.0 — joining and roles, a new Home, lots from the day they arrive, and stock that leaves and comes back
+
+People join an organization by invitation and work under roles it
+makes itself; Home is a few large tiles; Items, Inventory and Movements
+are rebuilt around one row per code; a lot is known from its receipt;
+a sale ships from a pick list; goods go back to a supplier, out on
+loan or to a store on consignment, and a shelf is counted on one
+sheet.
+
+Joining, roles and passwords (ADR-077, ADR-078, ADR-079, ADR-080, ADR-096)
+- A person joins an organization by an emailed invitation that names
+  their role. Registration is open or by invitation, as the host sets
+  it.
+- A newcomer finds a welcome on Home with the first steps, and Help on
+  every page, its guides in three languages.
+- An organization makes its own job roles from the permissions, and a
+  member may hold several.
+- A new password needs fifteen characters, and one that has leaked or
+  is obvious is refused. A reset or a change refuses the current one.
+
+Each organization's own time zone and numbers (ADR-072, ADR-073)
+- Days and times are read in the organization's time zone.
+- Each kind of document has a numbering of its own, set under
+  Settings, Numbering.
+
+Home and the look (ADR-075, ADR-082, ADR-083, ADR-090, ADR-091)
+- Home is a few large tiles that open their lists, with a panel of
+  what is late. Customise Home moves and hides them.
+- One design language at every screen size. On a phone a form fills
+  the screen with its buttons in reach, and rows, menus and fields are
+  large enough for a finger.
+- Each person chooses a text size.
+- The product's brand shows before sign-in and the organization's
+  after; every email has one layout.
+
+Items, Inventory and Movements (ADR-085, ADR-092, ADR-093, ADR-095)
+- Items: everything the company keeps, by type and category, several
+  changed at once.
+- Inventory has one row for each code; the item's page says where it
+  stands, place by place and lot by lot.
+- Movements is the record of every change to stock, with a stock card
+  for one item over a period.
+- Low stock: a reorder point for an item, set against usable stock and
+  what is on its way.
+
+Lots (ADR-094)
+- A lot gets its code at receipt, made by the application when the
+  supplier's is not known yet; the supplier's lot can be added later.
+- Tracking by lot can start for an item that already has stock, and
+  stock can be moved to another lot. A lot is found by a former code
+  too.
+
+Selling, shipping and returns to a supplier (ADR-097, ADR-098, ADR-026)
+- Ship takes from a whole site and never from an expired lot. A pick
+  list is printed for the shelf, and Ship follows it; a shipment keeps
+  the list it followed, its carrier and its tracking number.
+- Goods go back to the supplier they came from: raised against what
+  was received, shipped back with a paper of their own, and the
+  supplier's answer recorded as a credit, a replacement or nothing.
+- A partner is marked Customer, Supplier, both or neither, and each
+  place that chooses a partner puts the likely ones first.
+
+Goods with another party (ADR-099)
+- Goods lent, at a show or out for repair stay the organization's own
+  on a record of their own, come back in parts, and read late after
+  the day they were expected.
+- Borrowed goods are recorded outside stock.
+- Consignment: goods at a store stay the organization's own. Report
+  sold makes the sale, its shipment and a draft invoice in one save;
+  what is unsold comes back.
+
+Count sheets (ADR-101)
+- A place's stock is listed, counted line by line without the expected
+  quantity in sight, reviewed, and submitted once: every difference is
+  written in one save.
+- An organization may ask for a second count past a tolerance, and for
+  a second person to submit. A sheet prints, and downloads as CSV.
+
+The audit log (ADR-076)
+- The audit log reads in words: no ids, each record named, every field
+  in the reader's language.
+
+Running it (ADR-081, ADR-084, ADR-100)
+- An open tab is told when a newer build is out.
+- Real faults are reported to an error tracker through the
+  application's own API, without personal details.
+- One script fills a demo organization through the application's own
+  API, and can be run again.
+
+Languages
+- English, with French (Canada) and Simplified Chinese still in beta:
+  neither has been read whole by a fluent reader.
+
+Known issues
+
+Using it
+- On a phone, a list that stays a table (invoices, credit notes,
+  partners, production runs, stock value, the audit log, members,
+  licences, price lists, tax codes, exchange rates) holds its first
+  column so wide that the others show as a strip. v0.7.0's lists
+  scrolled freely. Read them on a computer (planned for v0.8.1).
+- When a lot's code is corrected between two shipments of one order, a
+  recall list counts what comes back under the later code, whichever
+  boxes came back. The customer, the order and the totals are right;
+  read the code on the boxes themselves.
+- Two people adding large images at the same moment can restart the
+  server on a small instance, and so can one person with an account of
+  their own. It is back in about a minute and what was saved stays
+  (#917; v0.8.1).
+- On a count sheet, a count typed again as the figure the page already
+  shows is not sent, so a colleague's later figure can stand. Until it
+  is fixed, one person counts a line (#957; v0.8.1).
+- New order's form cannot be read on a phone; use a tablet or a
+  computer (#608).
+- New order leaves out a line with an item and no quantity, or a
+  quantity and no item, without saying so; read the order's lines
+  after raising it (#844).
+- New count sheet, Ship and Plan a run leave their button on where the
+  server will refuse, or where there is nothing to choose yet (#968).
+- On a count sheet, a line refused when it was added a second time
+  reads Refused at Submit later on; reload the page.
+- For a moment after another variant is chosen, its Recipe still shows
+  the last one's; wait for the new one before acting on it.
+- With one account open in two windows, changing organization in one
+  leaves the other's Home as it was; reload it.
+- At 320 px with Larger text, Choose lots' fields and a long French
+  button are partly hidden; scroll sideways to reach them.
+- An image of more than 50 million pixels is refused as damaged; make
+  it smaller and add it again (#947; v0.8.1).
+- Resend confirmation reads Sent even when the address takes no mail
+  (#938; v0.8.1).
+- On consignment's Export writes its rows in its own order, not the
+  list's (#963; v0.8.1).
+- Most pages do not warn before a reload loses what was typed; save
+  first (#198, #263).
+- Some forms refuse with the browser's own message, or name a field as
+  the API does (#310, #574).
+- A packing slip's file name, its item names and a missing delivery
+  address (#161).
+- A recall's summary does not count a return that has no order for its
+  customer; the lot's history lists it (#695).
+- A link to a page a role may not open leads to a refusal (#178).
+- After leaving an organization the bell may show a count that is gone
+  at the next sign-in (#169).
+
+Administering it
+- Whoever may read the audit log reads costs and prices there, without
+  the permission to see them elsewhere (#181).
+- The audit log records a field as it was sent, not as it was stored
+  (#133); a change to four numbering series is not recorded (#952;
+  v0.8.1); an export's entry keeps the search as typed (#879); its
+  date filter counts the organization's days while its times are the
+  reader's (#166).
+- Closing an organization says 30 days on one screen and 31 on another
+  (#168).
+- On GitHub's shared runners fourteen reads of Stock and Items take
+  336 to 439 ms at the 95th percentile against a budget of 300 ms, and
+  a shipment of many lines 532 ms against 500; on a quiet computer the
+  same reads take 52 to 183 ms (#953).
+
+Developing it
+- The full Performance run stops in its first round, in the stress
+  pass's own set-up; its budgets mode works. This release's candidate
+  was judged by a run in budgets mode, without the stress pass (#967;
+  the first fix of v0.8.1).
+- The demo and volume seeds must never be run where DATABASE_URL names
+  a live database: their guard reads NODE_ENV alone (#966; v0.8.1).
+- Four tests fail now and then: a red job is read, its report kept,
+  and the job run again (#643, #782, #933, #946).
+
+Upgrade
+- Migrations 0066 to 0126 and the permission seed. Render runs both on
+  deploy; elsewhere run `npm run migrate`, then `npm run seed`, in
+  server.
+- There is no way back to v0.7.0's code on an upgraded database: 0073
+  drops the role column that v0.7.0 reads on memberships, and on
+  invitations. Take a backup before upgrading.
+- Registration now follows REGISTRATION: open, or invitation. Unset in
+  production means invitation, where v0.7.0 let anyone register.
+- New and optional: OPERATOR_EMAIL, PASSWORD_LEAK_CHECK (on unless set
+  to off), CLIENT_IP_HEADER, ERROR_TRACKER_DSN and
+  ERROR_TRACKER_ENVIRONMENT on the server; VITE_APP_NAME_ZH_HANS,
+  VITE_APP_NAME_FR_CA, VITE_COPYRIGHT_HOLDER and VITE_SITE_URL for the
+  client's build. .env.example says what each does.
+- RATE_LIMIT_AUTH_MAX is gone; remove it.
+
+Before 1.0
+- A first customer's real data needs paid instances, a security review,
+  a content policy on the site (#142) and the fixes for #181 and #917:
+  docs/runbooks/render.md, "Before real customers' data".

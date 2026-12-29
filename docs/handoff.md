@@ -1,4 +1,4 @@
-# web-app-foundation — handoff, 24 December 2026
+# web-app-foundation — handoff, 29 December 2026
 
 Paste this into a new chat of the claude.ai project where features are
 planned ([engineering.md, How code is delivered](engineering.md#how-code-is-delivered)).
@@ -13,6 +13,23 @@ as-built amendments, [the working agreements](engineering.md),
 [the conventions](conventions.md) and the open issues.
 
 ## Where things stand
+
+On 29 December 2026:
+
+- **The handover.** v0.8.0 was released on 27 December 2026: pull
+  request [#969] merged as 5a38ba10, the tag on it, with its GitHub
+  Release. The database was moved to its last free month on 29
+  December, by a backup and a restore that kept every account and
+  record (Dates). The company's copy of the repository was made the
+  same day, at the release. The trial's outside services stay in the
+  maintainer's own accounts and are not handed over: a company that
+  takes the application over builds it in accounts of its own (The
+  handover). What the company, and whoever picks the work up, need to
+  know is in [the handover guide](handover-guide.md), written that
+  day. **Left, by hand:** sign-up closed and one backup taken on 31
+  December (Dates). **Left, in a docs pull request of its own:** the
+  lines below, which stand as on 24 December, and the list that opens
+  Still to do, by hand.
 
 On 24 December 2026:
 
@@ -1561,12 +1578,11 @@ On 24 December 2026:
   migrations counted 95, the number of files, and backup run
   47376791911 passed on the new database. The error tracker's reports
   from the change are read and resolved (Still to do, by hand).
-- **3 January 2027:** the free database created on 4 December stops
-  answering, as its page says ("Your database will expire on January
-  3, 2027"), and Render deletes it about 17 January. December's last
-  database (below) replaces it before then. A free Render database
-  lasts 30 days, so until a paid one this comes back monthly; Neon and
-  Supabase are free candidates for the replacement.
+- **3 January 2027, no longer a date:** the free database created on 4
+  December would have stopped answering then. December's last database
+  (below) replaced it on 29 December. A free Render database lasts 30
+  days, so until a paid one this comes back monthly; Neon and Supabase
+  are free candidates for a replacement.
 - **Each evening to 9 December:** the scheduled backup is read, and
   where none came that day it is run by hand, `gh workflow run
   backup.yml`. The last by hand was run 47376791911, on 4 December at
@@ -1663,37 +1679,38 @@ On 24 December 2026:
   candidate's tag (Where things stand). A pull request of Dependabot's
   waits for after the freeze, a security fix excepted: from 28
   December it may offer Playwright 1.66.1.
-- **About 28 December, the move to December's last database:** a new
+- **29 December, done: the move to December's last database,** a new
   free database, so the application runs a month after the maintainer
-  has left. Decided on 8 December and again on 24 December (MV1b): by
-  a restore, so every account and record is kept, as
-  [the restore runbook's "The host is gone"](runbooks/restore.md#the-host-is-gone)
-  has it: the API stopped, a backup by hand, the restore, row counts
-  compared, `DATABASE_URL` and `BACKUP_DATABASE_URL` changed, a
-  sign-in read, timed from the stop to the sign-in. **The old database
-  is no way back** (corrected on 22 December): a Render workspace
-  holds one free database, so the old one is deleted before the new
-  one is made
-  ([`render.md`, "Replacing the database"](runbooks/render.md#replacing-the-database)).
-  The backup is the way back: that very backup is opened and restored
-  on the Mac first, and only then is the old database deleted; and
-  the restore goes into the new database before the first deploy
-  against it, since a deploy on an empty one runs the migrations and
-  the seed. **No seed is run in a terminal that names the live
-  database** until [#966] is fixed. The new database is made on
-  Postgres 18, the major nine places name: the compose file, five
-  service images in four workflows, two installs and the floor in
-  `scripts/lib-backup.sh`. A newer major there makes the nightly
-  `pg_dump` 18 refuse it, and moving the major is a pull request of
-  its own that changes all nine at once (found on 15 December). The
-  empty replacement of 4 December kept the application down for 10
-  minutes; with a restore, up to about 30. Then a backup and a restore
-  drill on the new database, and the backup key handed to a named
-  person, who decrypts one backup with their own copy.
-- **By 30 December:** the demo's shared logins and a second Owner of
-  Panivo Demo, made at a mailbox of the company's that stays, since
-  the logins of the first email sit at the maintainer's own, which
-  closes when he leaves (The handover, "The staff's way in").
+  has left. By a restore, so every account and record was kept
+  (MV1b, 24 December), in the order
+  [`render.md`, "Replacing the database"](runbooks/render.md#replacing-the-database)
+  now gives for it: the API stopped at about 10:57 am; a backup to the
+  bucket, and a second one restored on the Mac with every table's rows
+  compared; only then the old database deleted, since a Render
+  workspace holds one free database and the backup is then the only
+  way back; the new one, on Postgres 18, filled before the first
+  deploy against it, since a deploy on an empty database runs the
+  migrations and the seed. The restore took 40 seconds, 87 tables each
+  with the same rows, and the API answered again at 11:13 am, about 17
+  minutes in all, where the empty replacement of 4 December took 10.
+  `BACKUP_DATABASE_URL` was changed, and backup 52583596282 and
+  restore drill 52583774521 passed on the new database the same hour;
+  both monitors stayed up but for the stop itself, and the error
+  tracker holds nothing from the move. A rehearsal with the site up
+  had passed that morning
+  ([the log of restores](runbooks/restore.md#the-log-of-restores-by-hand)).
+  **No seed is run in a terminal that names the live database** until
+  [#966] is fixed. PostgreSQL's major is named in nine places: the
+  compose file, five service images in four workflows, two installs
+  and the floor in `scripts/lib-backup.sh`. A newer major on a new
+  database makes the nightly `pg_dump` 18 refuse it, and moving the
+  major is a pull request of its own that changes all nine at once
+  (found on 15 December). Still owed after the move: the bucket's two
+  list commands compared with
+  [the runbook's baseline](runbooks/restore.md#7-reading-the-buckets-rules).
+- **By 30 December, no longer a date:** the demo's shared logins stay
+  at the mailbox they have, no mailbox of the company's that stays
+  having been found (The handover, "The staff's way in").
 - **31 December:** `REGISTRATION` goes back to `invitation` (RG1a, 23
   December; until then it was the move's last step). From 5:00 pm in
   Vancouver, which is 1 January in UTC, one backup is taken by hand,
@@ -1704,17 +1721,36 @@ On 24 December 2026:
   v0.8.1 with it (After the handover). The waiver for [#953]'s reads
   ends the same day: each is fixed by then, or carries a dated known
   miss with its ceiling.
-- **About 27 January 2027:** the free database made about 28 December
-  stops answering, 30 days after the day it is made. As Render's own
-  pages had it on 24 December, its data is kept 14 more days, and an
-  upgrade to a paid plan in that time keeps everything, in place; the
-  web service is paid for apart
-  ([`render.md`, "Before real customers' data"](runbooks/render.md#before-real-customers-data)).
-  Until someone pays, the database is replaced monthly, about 45
-  minutes by the runbook.
+- **28 January 2027:** the free database made on 29 December stops
+  answering, as its page says, and Render deletes it 14 days later,
+  about 11 February. Nobody replaces it: a company that takes the
+  application over builds it in accounts of its own
+  ([the handover guide](handover-guide.md#the-choice-before-28-january-2027)).
+  After about 11 February the maintainer closes what the trial ran on,
+  the two buckets, the mail key, the monitors and the error tracker,
+  and sets the company's copy of the repository to read-only unless
+  the company has asked for it.
 
 ## Still to do, by hand
 
+- **For the docs pull request after the handover guide's** (29
+  December), which may land in January: this file's Where things
+  stand brought up to the release, with the migrations' count;
+  [the release's runbook](runbooks/release.md#v080-as-it-went) told
+  to its end, with who walked the checks before the tag; the manual
+  checks whose words the walk found old, MC-R21, MC-R44, MC-R59,
+  MC-R63, MC-R80, MC-R81, MC-R97, MC-R106 and MC-709; the readiness
+  review's two findings in documents, that
+  [`services.md`](runbooks/services.md) and the domain's mail records
+  disagree and that the crash page says to send its reference and not
+  to whom; the documents the triage of 23 December found out of date;
+  ADR-100 amended for the demo's shared logins; one entry in Open
+  decisions for a formal model of the stock rules; and the canvas rows
+  drawn and not built saved as files (The handover).
+- **After the handover:** Dependabot's four pull requests opened in
+  the freeze wait for the first week of January, one at a time
+  ([the handover guide](handover-guide.md#upkeep-in-order)); and the
+  backup bucket's rules are read once, as after any move (Dates).
 - **For the release, v0.8.0,** done on 23 and 24 December:
   Dependabot's alerts and `npm audit` in the three folders read,
   nothing found; MC-R136 walked and passed on the live site; the
@@ -2692,13 +2728,14 @@ written as one, with its options.
   accepted from it. They are separate from anyone's real account,
   since one account belongs to one organization (ADR-077). Made-up
   domains are never used: resets could not reach them, and their
-  bounces put at risk the one account that sends every email. For now
-  the mailbox is the maintainer's own, which closes when he leaves,
-  and an account's address cannot be changed: by 30 December the
-  logins are made again at a mailbox of the company's that stays and
-  given in the second email, the first ones then removed, and a second
-  Owner is made there first, since only an Owner invites an Owner and
-  the last one cannot leave.
+  bounces put at risk the one account that sends every email. The
+  mailbox is the maintainer's own work one, which closes when the
+  maintainer leaves, and an account's address cannot be changed. The
+  logins stay as they are (29 December; the plan of 24 December had
+  them made again at a mailbox of the company's that stays, and none
+  was found): they go on signing in, and a forgotten password is
+  reset only if that mailbox's mail is forwarded, which is the
+  company's to arrange.
 - **Sign-up is open first** (14 December): the first person of an
   organization signs up, which starts it; confirms their email
   address, since inviting is refused until then (ADR-077); and invites
@@ -2751,16 +2788,20 @@ written as one, with its options.
 
 ### In the freeze week
 
-- **The company's copy** (D5a, 2 December): nothing moves on GitHub
-  before 24 December. The company's account forks the repository at
-  the tagged release; the maintainer's repository stays the original,
-  and both can go on alone. The account needs a sign-in the company
-  holds: an email address of its own, its password and its recovery
-  codes with a named person. The fork is made once the tag `v0.8.0` is
-  on, and takes none of the repository's settings: private
-  vulnerability reporting and the ruleset for tags named `v*` are set
-  again on it, each by one command
+- **The company's copy** (D5a, 2 December; CA1a and OW1a, 29
+  December): made on 29 December, at v0.8.0, as a fork in a free
+  GitHub organization of its own, made from the maintainer's account
+  and not from a second one. It was made with its main branch only, so
+  the release's tag was pushed to it afterwards; then `main` and the
+  tag were read as the original's, with private vulnerability
+  reporting on and the ruleset for tags named `v*` active, each by its
+  command
   ([the release's runbook](runbooks/release.md#a-copy-made-from-a-release)).
+  The maintainer is its only owner until the company asks for it: a
+  last owner cannot leave, so a person of the company's joins as owner
+  first. Unless it is asked for by 28 January 2027 it is set to
+  read-only. The maintainer's repository stays the original, and both
+  can go on alone.
 - **A fork gets no secrets and no schedules:** GitHub copies no secret
   to a fork and turns off its scheduled workflows, so the fork's
   Backup and Restore drill need the `BACKUP_*` secrets and Actions
@@ -2769,25 +2810,24 @@ written as one, with its options.
   the workflow, and the backups' heartbeat alerts its own account:
   both must point at the company's person. GitHub pauses schedules
   after 60 days without a commit.
-- **The services' accounts,** the host, the file store, the error
-  tracker, the uptime monitor and the backups' heartbeat, each need an
-  owner, listed in the guide from
-  [`services.md`](runbooks/services.md). The uptime monitor is in the
-  maintainer's own account, and the web service sleeps once it stops
-  asking. The account that holds the backups has two-step sign-in on
-  and a named owner, since whoever administers it can remove a lock
-  rule (9 December).
-- **The move to the last database,** about 28 December (Dates).
-  Checked by hand at it: every stored day has its dump and its
-  `.sha256`; the four figures after the restore, organizations, users,
-  stock movements and the newest movement's time, compared with the
-  live site; the monthly folder; and the bucket's two list commands
-  compared with
-  [the runbook's baseline](runbooks/restore.md#7-reading-the-buckets-rules).
-  Then a backup and a restore drill on the new database.
-- **A short note to the company,** in plain words: what exists, where,
-  that it is public under the Apache 2.0 licence, and that it runs for
-  one free month.
+- **The services' accounts stay the maintainer's** (SV1a, 29
+  December, and changed the same day): the host, the file store, the
+  mail service, the error tracker, the uptime monitor and the backups'
+  heartbeat are free accounts of the maintainer's own, and none is
+  handed over. They run the trial to 28 January 2027 and are closed
+  after about 11 February. A company that takes the application over
+  makes accounts of its own, on these services or on others, from
+  [`services.md`](runbooks/services.md) and
+  [`render.md`, "Building the services from nothing"](runbooks/render.md#building-the-services-from-nothing):
+  it then owns what it runs on, and one that chooses another platform
+  needs nothing of these accounts. Before the maintainer leaves, each
+  account's own email address is read, and one at the work address is
+  changed, since that mailbox closes; two-step sign-in is on for each.
+- **The move to the last database,** done on 29 December (Dates).
+- **A paper for the company,** signed at the handover: what is handed
+  over, the dates, the choice before 28 January 2027, the outside
+  services and what happens to each, and what is not included. It is
+  the company's, and is not in this repository.
 - **The canvas** (P3a, 16 December): the rows drawn and not built are
   saved as files in the repository, each as its board's file and a
   picture of it, in one folder with an index that names the issue each
@@ -2800,81 +2840,13 @@ written as one, with its options.
   No password, key or recovery code goes there: those stay in the
   password manager.
 
-### The guide's lines so far
+### The guide
 
-For the short handover guide, written in the freeze week:
-
-- no new organization after December, and sign-up back to invitation
-  (above);
-- the Partners list and the pickers read every partner of an
-  organization at once, inside their budget to about 4,500 ([#848]);
-- TypeScript 7 is held ([#336]); the lock files' indirect packages are
-  refreshed after each merge, at most weekly ([#850]); the menu stays
-  as it is if row 8 does not fit; and [#553]'s reason, if it is left
-  out;
-- what the backups do not prove (ADR-053's amendments,
-  [the restore runbook](runbooks/restore.md) and [#869]): a lock on
-  the bucket guards against a mistake and a stolen job key, not
-  against the account's administrator; the monthly drill proves the
-  newest backup only; and two backups have been 29 hours apart;
-- the first measured recovery time, about a minute from the download
-  to the last count on 15 December, with a database this small and no
-  stock movement on it yet, so it proves little;
-- a restore's tools are the target server's own major, `postgresql@18`
-  on a Mac, never the newest;
-- a dev database that ran a migration from an earlier draft of its
-  file is left as it is, since it holds a person's own rows:
-  `npm run migrate:all` says it is ahead and goes on
-  (`scripts/database-ahead.mjs`). It is made again, from the demo,
-  once those rows no longer matter. The maintainer's ran migration
-  0099 so;
-- there is no Reports page (Still to do, in code);
-- [the release's runbook](runbooks/release.md), and the fixes of
-  v0.8.1 in their order (After the handover);
-- a rollback goes to a recent deploy, never to the release before: a
-  bad release is mended forward
-  ([the runbook's way back](runbooks/release.md#the-way-back));
-- what 1.0 still needs: the host's list before real customers' data,
-  the security review, [#181], [#917] and [#142] (After the handover);
-- the free database's end, about 27 January 2027, the 14 days its
-  data is kept after it, and that a paid plan is an upgrade in place
-  (Dates).
-
-### How far it scales, for the guide
-
-Chosen on 9 December (1a): a short section of the guide, with no code.
-Nothing is scaled before a trigger fires, since nobody uses the
-application for real work yet. Read on `main` at 88597ce5. Each figure
-goes in with its date, its machine and its data size, and what was
-never measured is said as plainly as what was.
-
-- **Measured** (ADR-051): the large volume, five organizations and
-  about 2 million stock movements together; the timed reads inside 300
-  ms for 95 of 100 requests at 10 connections, on the maintainer's
-  Mac; and a stress pass at 100 connections. The guide copies the last
-  weekly Performance run's figures. That run seeds the small volume,
-  so a miss at large is raised by a day under Dates, not by it.
-- **Not measured:** thousands of people at once; anything on Render
-  itself; tens of millions of rows.
-- **Watched in production:** whether it answers, by the uptime
-  monitor, and its errors, by the error tracker (ADR-084); not its
-  speed.
-
-| When | Then | Written in |
-| --- | --- | --- |
-| The first real customer's data | The database and the web service on paid instances | [`render.md`, "Before real customers' data"](runbooks/render.md#before-real-customers-data) |
-| The first day real people use it | `pg_stat_statements`, which records the slow queries | [ADR-051, "Production, beyond these measurements"](adr/0051-performance.md#production-beyond-these-measurements) |
-| Someone reports it slow while documents print | A PDF drawn in a worker thread | [ADR-051's Watch](adr/0051-performance.md#watch-each-with-its-trigger) |
-| Requests wait for a database connection, or a second server runs | The pool's size as a setting, 10 today in `server/src/database/database.module.ts`, then PgBouncer | ADR-051, "Production, beyond these measurements" |
-| A second server | Redis for the rate limits' counters; a queue once sending mail is slow | ADR-011, ADR-005 |
-| An organization past 3,000 partners | The Partners list paged | ADR-051's Watch |
-| Tables of millions of rows under traffic | Indexes built with `CREATE INDEX CONCURRENTLY` | ADR-051's Watch |
-| The audit log's volume | The audit log split by month | [Open decisions, "The audit log records that something changed, never what"](adr/open-decisions.md#the-audit-log-records-that-something-changed-never-what) |
-
-- **Written nowhere yet:** a split by month for stock movements.
-- **Considered and not done:** the pool's size as a setting now, its
-  trigger not having fired; and a load test of 1,000 people at once,
-  about a day's work.
+Written on 29 December: [the handover guide](handover-guide.md). The
+lines gathered for it here until then are in it, with
+[how far the application scales](handover-guide.md#how-far-it-scales),
+chosen on 9 December (1a) as a section of the guide, with no code.
+This file no longer keeps them.
 
 ## Waiting on a trigger
 
@@ -3476,3 +3448,4 @@ Not repeated here; each list has one home:
 [#965]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/965
 [#966]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/966
 [#967]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/967
+[#969]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/969

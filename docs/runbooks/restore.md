@@ -198,9 +198,11 @@ is [#869]'s.
 The monthly drill's runs are its log. A restore by hand gets a row here,
 in the same pull request as whatever it found:
 
-| Date             | Where | Backup                                 | Its age      | Download to last count | Result                                             |
-|------------------|-------|----------------------------------------|--------------|------------------------|----------------------------------------------------|
-| 15 December 2026 | Mac   | `production-20261215T162626Z.dump.age` | about 1 hour | about 1 minute         | Four counts matched the live site as of the backup |
+| Date             | Where                 | Backup                                                 | Its age      | Download to last count        | Result                                                                       |
+|------------------|-----------------------|--------------------------------------------------------|--------------|-------------------------------|------------------------------------------------------------------------------|
+| 15 December 2026 | Mac                   | `production-20261215T162626Z.dump.age`                 | about 1 hour | about 1 minute                | Four counts matched the live site as of the backup                           |
+| 29 December 2026 | Mac                   | Taken that morning from the live database, the site up | Minutes      | The restore itself 1 second   | 87 tables, each with the live database's rows                                |
+| 29 December 2026 | Render's new database | Taken at the move, the site stopped                    | Minutes      | The restore itself 40 seconds | 87 tables, each with the old database's rows; the site away about 17 minutes |
 
 ## 4. The three kinds of restore
 

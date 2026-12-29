@@ -61,7 +61,10 @@ downloads everything it holds, at the end of Organization settings
 - **Not there:** barcode scanning ([#441]), an import from Excel
   ([#552]) and a Reports page
   ([Open decisions, "Reports"](adr/open-decisions.md#reports)). Most
-  lists download as CSV, which Excel opens.
+  lists download as CSV, which Excel opens. Nor can one person belong
+  to two organizations
+  ([ADR-077, Deferred](adr/0077-invitations.md#deferred--each-with-what-brings-it-in)),
+  or an AI assistant read the data without the screens ([#978]).
 - **French and Chinese are marked beta** in the language picker: no
   fluent reader has read them.
 - **On a phone** most pages work, counting a shelf among them. A new
@@ -88,11 +91,11 @@ downloads everything it holds, at the end of Organization settings
 ### What is kept privately
 
 Who holds each outside account, the backups' key and the demo Owner's
-sign-in are not in this repository. Only a company that takes Panivo
-over needs anything from the maintainer, and then one thing alone:
-ownership of the company's copy of the code. The trial's data is
-made-up, and no backup of it is handed over. Where to ask is on the
-handover's own paper, which the company holds.
+sign-in are not in this repository. The company needs nothing more
+from the maintainer: its copy of the code is owned by an account of
+the company's own, the trial's data is made-up, and no backup of it is
+handed over. What was handed over is on the handover's own paper,
+which the company holds.
 
 ## Part 2: for whoever maintains it
 
@@ -111,12 +114,40 @@ Another tool or model starts from the same pages, with
 tool joins, those rules move to the cross-tool name, as
 [ADR-086](adr/0086-docs-as-code.md#considered-and-not-done) has it.
 
-### The services and the runbooks
+### Setting it up again
 
-Building the application in accounts of one's own is two pages:
-[every outside service](runbooks/services.md), with its settings by
-name and what moving off it takes, and
-[building the services from nothing](runbooks/render.md#building-the-services-from-nothing).
+Everything needed to run the application again is written down, for a
+person or for an AI tool that reads the repository. In this order:
+
+1. **On a developer's machine:**
+   [the README's Setup](../README.md#setup), with `npm run seed:demo`
+   for a worked example to click through.
+2. **Online, the accounts:** one of each service in
+   [`services.md`](runbooks/services.md), which names every setting
+   and what moving off each service takes. Each has a free plan; only
+   a domain to send email from costs money.
+3. **Online, the application:** the database, the API and the site,
+   by
+   [`render.md`, "Building the services from nothing"](runbooks/render.md#building-the-services-from-nothing),
+   each setting the one in use today.
+4. **Deploys from GitHub:**
+   [`render.md`, "Setting it up, by hand, in this order"](runbooks/render.md#setting-it-up-by-hand-in-this-order).
+5. **Backups:**
+   [`restore.md`, section 1](runbooks/restore.md#1-one-time-setup).
+6. **A first organization:**
+   [`render.md`, "Inviting an organization"](runbooks/render.md#inviting-an-organization),
+   then a demo organization filled as
+   [`demo.md`](runbooks/demo.md) says.
+7. **The check:** the site's `/api/health/ready` says the database is
+   up and the migrations are counted
+   ([`render.md`, "Replacing the database"](runbooks/render.md#replacing-the-database),
+   steps 4 and 6); then a person signs in.
+
+Another host than Render needs the same three things, a PostgreSQL 18
+database, a Node service and a place for static files; `services.md`
+says what each move takes.
+
+### The services and the runbooks
 
 | Runbook | For |
 | --- | --- |
@@ -149,9 +180,12 @@ name and what moving off it takes, and
 - **The original stays where it is.** The trial is deployed from it,
   and its backups run from it.
 - **The company's copy** was made at v0.8.0, in an organization of its
-  own on GitHub. Unless the company asks for it by 28 January 2027, it
-  is set to read-only. The code can be copied again from the original
-  at any time.
+  own on GitHub, and is owned by an account of the company's own; the
+  maintainer's account leaves it on 31 December 2026. It was last
+  brought up to the original on 29 December 2026 and does not follow
+  it by itself: its owner presses Sync fork. It holds the code and its
+  history. The issues and pull requests stay in the original, which
+  is public.
 - **A copy takes the code and its history, and nothing else:** no
   secret, no ruleset, no private vulnerability reporting, and its
   scheduled workflows stay off until someone turns them on
@@ -329,3 +363,4 @@ The number becomes 1.0.0 once a first customer's data is on it
 [#973]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/973
 [#974]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/974
 [#976]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/976
+[#978]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/978

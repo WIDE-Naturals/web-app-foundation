@@ -20,6 +20,10 @@ never the other way round.
 > `main` holds that no release does is under
 > [Since v0.8.0](#since-v080). See [Roadmap](#roadmap).
 
+**Taking it over, or setting it up again?** Start with
+[the handover guide](docs/handover-guide.md): what was handed over at
+v0.8.0, and every step to run the application again.
+
 ---
 
 ## Architecture

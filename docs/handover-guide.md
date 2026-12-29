@@ -89,10 +89,10 @@ downloads everything it holds, at the end of Organization settings
 
 Who holds each outside account, the backups' key and the demo Owner's
 sign-in are not in this repository. Only a company that takes Panivo
-over needs anything from the maintainer, and then two things alone:
-ownership of the company's copy of the code, and the last backup of
-the trial's data. Where to ask is on the handover's own paper, which
-the company holds.
+over needs anything from the maintainer, and then one thing alone:
+ownership of the company's copy of the code. The trial's data is
+made-up, and no backup of it is handed over. Where to ask is on the
+handover's own paper, which the company holds.
 
 ## Part 2: for whoever maintains it
 
@@ -132,10 +132,10 @@ name and what moving off it takes, and
   key and the deploy hooks
   ([`render.md`, "Before real customers' data"](runbooks/render.md#before-real-customers-data);
   [`restore.md`, section 6](runbooks/restore.md#6-if-a-secret-leaks)).
-- **The data:** a site built again starts empty and is filled as
-  [the demo's runbook](runbooks/demo.md) says, or takes the trial's
-  rows from its last backup
-  ([`restore.md`, "The host is gone"](runbooks/restore.md#the-host-is-gone)).
+- **The data:** a site built again starts empty, and a demo
+  organization is filled as [the demo's runbook](runbooks/demo.md)
+  says. The trial's rows are made-up, and no backup of them is handed
+  over.
 - **The free tier:** the database is replaced every 30 days, about 45
   minutes
   ([`render.md`, "Replacing the database"](runbooks/render.md#replacing-the-database)),

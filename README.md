@@ -477,6 +477,8 @@ licences beyond the product's own — site, wholesale and business licences.
 - [`docs/principles.md`](docs/principles.md) — what the product aims for, and
   the ADRs that hold to each aim
 - [`docs/handoff.md`](docs/handoff.md) — where the work stands and what is next
+- [`docs/handover-guide.md`](docs/handover-guide.md) — what was handed over at
+  v0.8.0, and where whoever takes it over starts
 - [`CLAUDE.md`](CLAUDE.md) — the rules in brief for Claude, with eight project
   skills in `.claude/skills/`: `/code-review`, `/usability-walkthrough`,
   `/production-readiness`, `/build-from-brief`, `/review-step`,

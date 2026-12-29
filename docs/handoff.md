@@ -26,7 +26,8 @@ On 29 December 2026:
   takes the application over builds it in accounts of its own (The
   handover). What the company, and whoever picks the work up, need to
   know is in [the handover guide](handover-guide.md), written that
-  day. **Left, by hand:** sign-up closed and one backup taken on 31
+  day and merged as pull request [#977]; the company's copy was
+  brought up to it the same evening. **Left, by hand:** sign-up closed and one backup taken on 31
   December (Dates). **Left, in a docs pull request of its own:** the
   lines below, which stand as on 24 December, and the list that opens
   Still to do, by hand.
@@ -1726,10 +1727,8 @@ On 24 December 2026:
   about 11 February. Nobody replaces it: a company that takes the
   application over builds it in accounts of its own
   ([the handover guide](handover-guide.md#the-choice-before-28-january-2027)).
-  After about 11 February the maintainer closes what the trial ran on,
-  the two buckets, the mail key, the monitors and the error tracker,
-  and sets the company's copy of the repository to read-only unless
-  the company has asked for it.
+  After about 11 February the maintainer closes what the trial ran on:
+  the two buckets, the mail key, the monitors and the error tracker.
 
 ## Still to do, by hand
 
@@ -2499,6 +2498,11 @@ Then:
    [#133] and [#168], with [#166], [#181] and [#879]; [#263] with
    [#198]; and the sweep, with [#161], [#169], [#178], [#695], [#643]
    and [#782].
+8. **Two ideas that each need an ADR,** and wait for someone to ask:
+   an assistant that reads the data without the screens, for a person
+   or a small language model on their own computer ([#978]); and one
+   person in two organizations
+   ([ADR-077, Deferred](adr/0077-invitations.md#deferred--each-with-what-brings-it-in)).
 
 ### The order before December
 
@@ -2797,10 +2801,12 @@ written as one, with its options.
   reporting on and the ruleset for tags named `v*` active, each by its
   command
   ([the release's runbook](runbooks/release.md#a-copy-made-from-a-release)).
-  The maintainer is its only owner until the company asks for it: a
-  last owner cannot leave, so a person of the company's joins as owner
-  first. Unless it is asked for by 28 January 2027 it is set to
-  read-only. The maintainer's repository stays the original, and both
+  An account of the company's own was made an owner of it the same
+  day (changing OW1a of that morning), and the maintainer's account
+  leaves the organization on 31 December, so the company needs nothing
+  more from the maintainer. The copy was brought up to the original
+  after [#977], and does not follow it by itself: its owner presses
+  Sync fork. The maintainer's repository stays the original, and both
   can go on alone.
 - **A fork gets no secrets and no schedules:** GitHub copies no secret
   to a fork and turns off its scheduled workflows, so the fork's
@@ -3449,3 +3455,5 @@ Not repeated here; each list has one home:
 [#966]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/966
 [#967]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/967
 [#969]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/969
+[#977]: https://github.com/Zhenzhong-Zhou/web-app-foundation/pull/977
+[#978]: https://github.com/Zhenzhong-Zhou/web-app-foundation/issues/978

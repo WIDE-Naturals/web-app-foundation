@@ -130,7 +130,10 @@ person or for an AI tool that reads the repository. In this order:
    by
    [`render.md`, "Building the services from nothing"](runbooks/render.md#building-the-services-from-nothing),
    each setting the one in use today.
-4. **Deploys from GitHub:**
+4. **GitHub and CI:** [`github.md`](runbooks/github.md): Actions
+   turned on, the rules that guard `main`, the security settings, and
+   the secrets and variables for deploys and backups, by name, each
+   with the command that reads it back. The deploy's own steps are
    [`render.md`, "Setting it up, by hand, in this order"](runbooks/render.md#setting-it-up-by-hand-in-this-order).
 5. **Backups:**
    [`restore.md`, section 1](runbooks/restore.md#1-one-time-setup).
@@ -155,6 +158,7 @@ says what each move takes.
 | [`render.md`](runbooks/render.md) | The host: building from nothing, deploys, replacing the database, what the free tier costs, what a first customer needs |
 | [`restore.md`](runbooks/restore.md) | Backups and restores: the key, a restore by hand, the monthly drill, the bucket's rules |
 | [`release.md`](runbooks/release.md) | Cutting a release: the go/no-go, the tags, a patch release, the way back |
+| [`github.md`](runbooks/github.md) | GitHub's settings outside the files: CI, the rules on `main`, the secrets by name |
 | [`demo.md`](runbooks/demo.md) | Filling a demo organization, and its accounts |
 | [`SECURITY.md`](../SECURITY.md) | How a fault is reported privately |
 

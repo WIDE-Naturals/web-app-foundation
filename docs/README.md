@@ -87,6 +87,7 @@ project's front page, its sections of more than one kind.
 | How do I deploy, rebuild the services, or replace the database? | [runbooks/render.md](runbooks/render.md) |
 | How is a release cut, and what blocks one? | [runbooks/release.md](runbooks/release.md) |
 | How do I take a backup, or restore one? | [runbooks/restore.md](runbooks/restore.md) |
+| How is GitHub set up, so that CI runs, `main` is guarded, and a copy deploys and backs up? | [runbooks/github.md](runbooks/github.md) |
 | How do I fill a demo organization? | [runbooks/demo.md](runbooks/demo.md), run by `scripts/demo-load.mjs` ([ADR-100](adr/0100-a-demo-organization.md)) |
 
 ### Reference: the facts, to look up
@@ -142,6 +143,8 @@ project's front page, its sections of more than one kind.
   - [runbooks/](runbooks/) (a folder): running production.
     - [render.md](runbooks/render.md): the host, deploys, the database.
     - [release.md](runbooks/release.md): cutting a release.
+    - [github.md](runbooks/github.md): GitHub's settings outside the
+      files.
     - [demo.md](runbooks/demo.md): filling a demo organization.
     - [restore.md](runbooks/restore.md): backups and restores.
     - [services.md](runbooks/services.md): every outside service.

@@ -100,10 +100,10 @@ use; the reasons are in the sections named.
 - **The database expires 30 days after it was created.** It then stops
   answering, and Render deletes it after a 14-day grace period unless it is
   moved to a paid instance type. Note the creation date in the handoff.
-  The current one, Free, was created on 4 December 2026, and its page
-  says "Your database will expire on January 3, 2027": it stops
-  answering then and is deleted about 17 January. Until the database is
-  paid for, this comes back every 30 days.
+  The current one, Free, was created on 29 December 2026, the fourth,
+  and filled by a restore; its page says it expires on 28 January
+  2027: it stops answering then and is deleted about 11 February. Until
+  the database is paid for, this comes back every 30 days.
 - **The web service sleeps after 15 minutes without a request,** and the
   next request waits about a minute while it starts. The eight hourly jobs
   run inside it (`server/src/main.ts`), so while it sleeps they do not:
@@ -522,6 +522,24 @@ Start empty. Nothing on the free database is real data; restoring the last
 backup instead is ["The host is gone" in restore.md](restore.md#the-host-is-gone), if a test needs the old
 rows. Do every step in one sitting: the live app is down from step 1 until
 step 4.
+
+**With a restore, so that accounts and records are kept,** as on 29
+December 2026, the order changes. Step 1 deletes the old database before
+a new free one can exist, so from then on the backup is the only way
+back:
+
+- suspend the web service, so nothing is written after the backup;
+- take a backup, and restore that very backup on a Mac
+  ([restore.md, section 3](restore.md#3-practise-a-restore-on-your-mac)),
+  comparing every table's rows with the live database;
+- only then steps 1 and 2;
+- restore into the new database before the first deploy against it,
+  since a deploy on an empty database runs the migrations and the seed
+  ([restore.md, "The host is gone"](restore.md#the-host-is-gone));
+- then steps 3 to 6, and resume the web service.
+
+On 29 December it took about 17 minutes with the site away, the restore
+itself 40 seconds; starting empty took 10 minutes on 4 December.
 
 1. **Delete the old database.** Render → the database (`foundation-db`) →
    Settings → at the bottom, **Delete Database**, typing its name to

@@ -313,7 +313,11 @@ starts it is one of them. The script makes none of them (R7).
    the `@`, so mail for `office+demo1@example.com` arrives in the inbox
    of `office@example.com`. Not every mail service has them, so **first
    send one ordinary email to the plus-address and see it arrive,**
-   before any invitation.
+   before any invitation. The word before the `+` is the inbox's own
+   name: `demo+1@example.com` is another mailbox's. And `example.com`
+   stands here for the inbox's own domain: an invitation sent to
+   `example.com` itself reaches nobody, though the page says it was
+   sent (#938, #939).
 2. **Invite each by email,** from Members, **Invite**, and press **Send
    invitation**, never **Copy link**. Accept each invitation from that
    inbox, choosing a password of 15 characters or more
@@ -342,6 +346,18 @@ starts it is one of them. The script makes none of them (R7).
    with a second one, the first can go.
 7. **A password of its own for each demo account,** kept by whoever keeps
    the inbox. Never in the repository, a chat or an issue.
+8. **Shared logins, the one exception** (chosen on 23 December 2026). Where many
+   people only try the demo, a few shared logins stand in for an
+   account each: one passphrase, used nowhere else, given to them
+   together. A shared login cannot say who did what, so it holds a role
+   made for it, every everyday task and no more: no inviting, removing
+   or changing of members, no organization settings, no full download
+   and no audit log, which shows the address each sign-in came from.
+   The Owner's account is never one of them, and its password is never
+   the shared one. Only on made-up data. What no role stops on a shared
+   login: anyone may change its password, which signs the others out,
+   and its sign-in allows ten tries in fifteen minutes from one
+   network.
 
 ## 6. The company's own data
 

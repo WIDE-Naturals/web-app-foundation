@@ -119,6 +119,7 @@ project's front page, its sections of more than one kind.
 | Question | Answered in |
 | --- | --- |
 | Where does the work stand, and what is next to build? | [handoff.md](handoff.md) |
+| What was handed over at v0.8.0, and where does whoever takes it over start? | [handover-guide.md](handover-guide.md) |
 | Which issues are open, and in which area? | [The open issues](https://github.com/Zhenzhong-Zhou/web-app-foundation/issues), labelled as [engineering.md, Issues and labels](engineering.md#issues-and-labels) says |
 
 ## The docs' folders
@@ -155,6 +156,8 @@ project's front page, its sections of more than one kind.
   - [engineering.md](engineering.md): the working agreements.
   - [glossary.md](glossary.md): the app's words in three languages.
   - [handoff.md](handoff.md): where the work stands.
+  - [handover-guide.md](handover-guide.md): what was handed over at
+    v0.8.0, and where whoever takes it over starts.
   - [manual-checks.md](manual-checks.md): what a person checks by hand.
   - [principles.md](principles.md): what the product aims for.
 
